@@ -1,0 +1,14 @@
+{
+  "name": "karkhana",
+  "owner": {
+    "name": "Dev-Saif-Ops"
+  },
+  "description": "Karkhana: a spec-first software factory plugin for Claude Code.",
+  "plugins": [
+    {
+      "name": "karkhana",
+      "source": "./",
+      "description": "Spec-first software factory: spec, competing builds, critic gate, recorded demo."
+    }
+  ]
+}

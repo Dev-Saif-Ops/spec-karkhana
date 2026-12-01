@@ -1,0 +1,46 @@
+---
+name: build
+description: Build one Karkhana version (v1, v2 or v3) from the approved CLAUDE.md spec. Later versions review earlier ones first. Use only after the owner approved the spec.
+argument-hint: v1 | v2 | v3
+disable-model-invocation: true
+---
+
+Build version `$ARGUMENTS` of this Karkhana project. Run from the project root (the folder with the approved `CLAUDE.md`).
+
+## Before you start
+- `$ARGUMENTS` must be `v1`, `v2` or `v3`. Otherwise stop and ask.
+- `CLAUDE.md` must contain no `{{` placeholder. If it does, stop and point to `/karkhana:spec`.
+- For `v2`, `./v1` must exist with a recording in `v1/docs/demo/` and a `Critic: PASS` line in `v1/docs/LOGS.md`. For `v3`, both `./v1` and `./v2` must meet these checks. If not, stop and say which is missing.
+- If `./$ARGUMENTS` already has code, stop and ask whether to continue that build or start over. Never delete it on your own.
+- Recommended models: v1 on the strongest general model, v2 and v3 on a different model, so the versions really differ. If the current session looks like the same model as the previous version, mention it once, then continue.
+
+## Set up the version folder
+Create `./$ARGUMENTS/` and copy into it:
+- `CLAUDE.md` (unchanged)
+- From `./karkhana/`: `docker-compose.yml`, `env.example` as both `.env.example` and `.env`, `playwright.demo.config.ts`, `record-demo.sh` (then `chmod +x`), `gitignore` as `.gitignore`
+- Pin every `{{tag}}` in `docker-compose.yml` to an exact current version you have checked.
+
+From here on, work only inside `./$ARGUMENTS/`. Earlier version folders are read-only.
+
+## Review first (v2 and v3 only)
+Before writing any code, study the earlier versions: their code, tests, docs and demo recordings. Write `./$ARGUMENTS/docs/REVIEW.md` with four tables:
+1. Keep: what each earlier version does best, with file paths.
+2. Missing: spec lines an earlier version did not cover.
+3. Broken: real defects, with steps to reproduce.
+4. Better: what this version will do differently, and why.
+Only after `REVIEW.md` is written, start building. This version must be the best of what came before plus the fixes, not a copy.
+
+## The build
+- Build every route, rule, upload, bucket and note in `CLAUDE.md`. Nothing is optional.
+- UI: clean, calm and easy for a first-time user. Icons and visual cues first, short text second.
+- If the project spec names a reference project for look and structure, follow it.
+- Everything runs locally: `docker compose up -d` and `bun run seed`. No cloud services.
+- Define these `package.json` scripts: `dev`, `db:migrate`, `seed`, `typecheck`, `lint`, `test`, `e2e`. Commit `bun.lock` (the app container installs with `--frozen-lockfile`). Run `bun install` on the host too, because seed, tests and e2e run on the host.
+- Write `e2e/demo.spec.ts`: one Playwright test that walks the full story across every role on the seeded data, at a pace a person can follow.
+- Stuck or unsure? Ask the owner with 2 to 4 options and mark the recommended one.
+
+## Finish
+Move into `./$ARGUMENTS/` first; the next two commands run inside the version folder.
+1. Run `/karkhana:record` to save the demo video to `docs/demo/`.
+2. Run `/karkhana:done` and fix everything until the critic says PASS.
+3. Report to the owner: what was built, the checklist result, the critic verdict, and where the video is.
