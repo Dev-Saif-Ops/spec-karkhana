@@ -20,8 +20,6 @@ Thanks for helping. Karkhana is mostly Markdown, so most contributions are about
 2. Run `claude plugin validate .` if you changed anything under `.claude-plugin/`, `skills/`, `agents/` or `hooks/`, and `bash tests/scripts-test.sh` if you changed `scripts/`, `hooks/` or `onboarding/`.
 3. Open a pull request using the template.
 
-Maintainers: the secret scan uses `gitleaks/gitleaks-action`, which needs a free `GITLEAKS_LICENSE` secret if the repository belongs to an organisation.
-
 By contributing you agree that your contribution is licensed under the MIT License of this project, and that you have the right to submit it.
 
 Please follow the [Code of Conduct](CODE_OF_CONDUCT.md).
