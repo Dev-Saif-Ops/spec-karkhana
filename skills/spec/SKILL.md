@@ -20,7 +20,8 @@ How to run it:
    - Sample Data: exact Excel column headers and a few made-up rows. Never real people, phone numbers or passwords.
    - Storage Buckets: access, mime types, max size.
    - Additional Notes: only `question -> answer` lines.
-4. Replace the Working Methodology placeholder with the full text of `${CLAUDE_PLUGIN_ROOT}/house-rules.md`, unchanged.
+4. Replace the Working Methodology placeholder with the text of `${CLAUDE_PLUGIN_ROOT}/house-rules.md` below its first line (an HTML comment), unchanged. Its headings already start at level 3, so they fit under `## Working Methodology`.
 5. Remove stack rows the project does not need. Any added tool gets a reason in Additional Notes.
 6. Finish only when no `{{` placeholder and no open question remains. Search the file for `{{` to prove it.
-7. Show the owner a summary table (roles, route count, entities, buckets, notes count) and ask for approval. Do not build anything. The next step after approval is `/karkhana:build v1`.
+7. Show the owner a summary table (roles, route count, entities, buckets, notes count) and ask for approval with AskUserQuestion (`Approve the spec` or `Change something`). Do not build anything.
+8. Only after the owner approves, append `Spec approved: <YYYY-MM-DD>` to `docs/LOGS.md`. The builds check for this line. The next step is `/karkhana:build v1`.

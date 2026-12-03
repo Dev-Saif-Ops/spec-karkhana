@@ -22,21 +22,84 @@ Everything runs **locally**: Postgres and S3-compatible storage in Docker. No cl
 
 ## Install
 
-You need [Claude Code](https://code.claude.com), Docker, [Bun](https://bun.sh) and Node.js (for `npx`).
+Karkhana runs inside **Claude Code**: the terminal app, the **Code** tab of the Claude desktop app, or the VS Code and JetBrains extensions. It does not run in the normal Claude chat, because it builds real apps with Docker on your computer.
 
-In Claude Code:
+You also need Docker (or OrbStack on a Mac), [Bun](https://bun.sh), Node.js and git. Missing some? That is fine for now: setup checks them and explains how to install each one.
+
+The plugin also adds three helper tools (MCP servers) that start with each session: Playwright (real browser tests and recording), Chrome DevTools (debugging) and Context7 (current library docs). They are downloaded with `npx` the first time they run.
+
+### Easiest: ask Claude
+
+Open Claude Code and say:
+
+> Install and set up Karkhana from https://github.com/Dev-Saif-Ops/spec-karkhana
+
+Claude follows the steps in [For Claude: installing Karkhana](#for-claude-installing-karkhana) below. Then start a new session and type `/karkhana:setup`.
+
+### With commands
+
+In the Claude Code terminal app (paste one line at a time into the message box):
 
 ```
 /plugin marketplace add Dev-Saif-Ops/spec-karkhana
 /plugin install karkhana@karkhana
 ```
 
-The plugin also adds three MCP servers: Playwright (real browser tests and recording), Chrome DevTools (debugging) and Context7 (current library docs).
+Or in a terminal:
+
+```bash
+claude plugin marketplace add https://github.com/Dev-Saif-Ops/spec-karkhana.git
+```
+
+```bash
+claude plugin install karkhana@karkhana
+```
+
+Use the `https://...git` form if the short form fails (it may try SSH, which needs a GitHub SSH key).
+
+**Start a new session after installing.** New commands only appear in a new session. In the desktop app: open a new session. In the terminal: type `/exit`, then run `claude` again.
+
+To get a newer version later: `claude plugin update karkhana@karkhana`, then start a new session and run `/karkhana:setup` once more (it refreshes the memory section).
+
+### Setup: the tour, then Allow or Cancel
+
+Type `/karkhana:setup`. In about two minutes it shows:
+
+1. What Software Karkhana is.
+2. How a project moves: spec, v1, v2, optional v3, compare.
+3. What you get at each step.
+4. What "done" means.
+5. A check of the tools on your computer.
+6. The exact text it would add to your Claude memory file (`~/.claude/CLAUDE.md`), so Claude remembers Karkhana in every project.
+
+Then you choose **Allow** or **Cancel**. Cancel saves nothing. Allow backs up your memory file first, then adds the Karkhana section.
+
+Prefer a plain terminal? Run `scripts/setup.sh` from the plugin folder: same tour, same question.
+
+Undo at any time with `/karkhana:setup remove`. To remove the plugin as well: `/plugin uninstall karkhana@karkhana`.
+
+### For Claude: installing Karkhana
+
+If a user asks you to install Karkhana from this repository:
+
+1. Find the Claude Code command line. Use `claude` if it is on the PATH. Inside the Claude desktop app on macOS it usually is not; the app ships its own copy, which you can find with `ls "$HOME/Library/Application Support/Claude/claude-code"/*/*/claude.app/Contents/MacOS/claude` (use the newest). If you find none, ask the user to paste the two `/plugin` lines from "With commands" into the message box, one at a time, and skip to step 3.
+2. Tell the user in one line what you will run, then run:
+   - `<claude> plugin marketplace add https://github.com/Dev-Saif-Ops/spec-karkhana.git`
+   - `<claude> plugin install karkhana@karkhana`
+   - `<claude> plugin list`, and confirm it shows `karkhana@karkhana` with status enabled.
+3. Tell the user, in plain words: "Karkhana is installed. Open a new session (desktop app: New session; terminal: `/exit`, then `claude`), then type `/karkhana:setup`. Missing tools such as Docker are fine for now; setup checks them." 
+4. Do not edit the user's memory file yourself. Setup does that, only after the user chooses Allow.
 
 ## Use
 
+Beginners: type **`/karkhana:start`**, or just tell Claude what you want to build. It finds where your project stands, runs the next step, explains it in plain words and asks before moving on.
+
+Step by step:
+
 | Command | Where | Does |
 |---|---|---|
+| `/karkhana:setup` | anywhere | Tour, computer check, Allow or Cancel |
+| `/karkhana:start` | anywhere | The guided path through every step below |
 | `/karkhana:new my-app` | any folder | Creates the project with the spec template and tooling |
 | `/karkhana:spec` | project root | Asks you questions with options, writes the spec into `CLAUDE.md` |
 | `/karkhana:build v1` | project root | Builds `v1/` from the approved spec |
@@ -57,6 +120,10 @@ New to writing a spec? Read [examples/community-library/spec.md](examples/commun
 | `house-rules.md` | The working, coding and design rules every project's `CLAUDE.md` starts with |
 | `templates/` | Spec template, intake questions, done checklist, Docker Compose, env, demo recording |
 | `skills/` | The `/karkhana:*` commands |
+| `onboarding/` | The setup tour and the memory section text |
+| `scripts/` | Computer check, memory add/remove, terminal setup |
+| `hooks/` | Reminds Claude to offer setup until it is done, and after an update until setup is run again; otherwise silent |
+| `tests/` | Tests for the setup scripts and the hook (`bash tests/scripts-test.sh`) |
 | `agents/critic.md` | The independent critic |
 | `examples/` | Example specs |
 
@@ -69,6 +136,7 @@ Next.js, React, TypeScript, Bun, Tailwind CSS, ShadCN, TanStack Query and Table,
 - **Cost:** building two or three full versions uses two or three times the tokens. For small projects, stop after `v2`.
 - **Your responsibility:** AI-written code still needs your review before real users or real data touch it. Demo passwords in templates are for local use only.
 - **Privacy:** Karkhana sends nothing anywhere by itself. Keep real personal data out of specs and sample data.
+- **What it changes on your computer:** your project folders; after you choose Allow, one marked section in `~/.claude/CLAUDE.md` and the `~/.claude/karkhana/` folder; and the usual tool caches when apps are built (Docker images, the Playwright browser, npm and npx downloads).
 
 ## Contributing
 

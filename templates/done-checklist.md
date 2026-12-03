@@ -3,7 +3,7 @@
 A version is done only when every box is ticked with proof (command output, file path or screenshot).
 
 ## Runs from zero
-- [ ] `docker compose down -v && rm -rf .data && docker compose up -d` starts Postgres, MinIO and the app
+- [ ] `docker compose down -v && rm -rf .data && mkdir -p .data/postgres .data/minio && docker compose up -d` starts Postgres, MinIO and the app
 - [ ] `bun run seed` loads all Sample Data without errors
 - [ ] App opens on `http://localhost:3000`
 
@@ -29,5 +29,5 @@ A version is done only when every box is ticked with proof (command output, file
 ## Delivery
 - [ ] `docs/demo/` holds the end-to-end recording on demo data
 - [ ] `README.md`, `docs/LOGS.md`, `docs/DESIGN.md` match the code
-- [ ] Independent critic verdict: PASS (recorded in `docs/LOGS.md`)
+- [ ] Independent critic verdict: PASS (recorded in `docs/LOGS.md`). Ticked only by /karkhana:done step 7, after the critic replied; never by the builder
 - [ ] Short learning note for the owner (in their chosen language), with how to verify

@@ -1,0 +1,17 @@
+{
+  "description": "Reminds Claude to offer /karkhana:setup until the user has set Karkhana up, and a refresh after an update. Otherwise silent.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/session-start.sh\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -59,6 +59,17 @@ The full text of `house-rules.md`, unchanged (added by `/karkhana:spec`).
 |---|---|---|
 | Demo Volunteer | volunteer@example.test | Riverside |
 
+### members
+| Full Name | Email | Card Number | Home Branch | Password |
+|---|---|---|---|---|
+| Demo Member | member@example.test | LIB-0001 | Riverside | demo-only-change-me |
+| Second Member | member2@example.test | LIB-0002 | Hilltop | demo-only-change-me |
+
+### loans
+| ISBN | Card Number | Checkout Date | Returned |
+|---|---|---|---|
+| 9780000000028 | LIB-0002 | 20 days before today | No (so the demo shows one overdue loan) |
+
 ## Storage Buckets
 
 ### member-photos
@@ -75,3 +86,10 @@ The full text of `house-rules.md`, unchanged (added by `/karkhana:spec`).
 - Password export or reset link? -> Reset link only. Passwords are stored as Bcrypt hashes and are never shown.
 - How are photos uploaded? -> Directly from the browser to the bucket with a presigned upload URL.
 - What happens to a deactivated member's history? -> Kept for reports; they can no longer log in.
+- Who creates librarian accounts? -> Only the seed. There is no librarian sign-up screen.
+- How does a new volunteer get the reset link without email? -> The screen shows it once to the librarian, who copies it and hands it over. It expires after 24 hours.
+- What does "reminds people when books are due" mean? -> In the app only: the member's loans page marks loans due within 3 days and overdue loans. No email or SMS.
+- Can a volunteer lend a book from another branch? -> No. A volunteer lends and returns only books of their own branch.
+- Which time zone decides due dates? -> One library time zone, set in `.env` as `APP_TIME_ZONE`.
+- How big can a books Excel file be? -> Up to 2 MB and 1000 rows.
+- What does the "active" loans filter include? -> Every loan not yet returned, overdue ones too. "Overdue" is the subset past its due date.

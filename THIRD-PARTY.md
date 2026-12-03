@@ -17,5 +17,5 @@ Karkhana does not bundle or redistribute any of these. Its templates and config 
 
 ## Notes
 
-- **MinIO:** running the unmodified MinIO server as a separate container, as the template does, is how most people use it. If you modify MinIO itself or offer it as a service to others, read the AGPL v3 terms. MinIO changed how it publishes community Docker images in late 2025; check the current image source when you pin a version, or swap in another S3-compatible store.
+- **MinIO:** running the unmodified MinIO server as a separate container, as the template does, is how most people use it. If you modify MinIO itself or offer it as a service to others, read the AGPL v3 terms. The `minio/minio` and `minio/mc` images are no longer published on Docker Hub, so the template uses `pgsty/minio` and `pgsty/mc`, community builds of the same open-source code. Check the image source when you pin a version, or swap in another S3-compatible store.
 - **Claude and Claude Code** are products and trademarks of Anthropic. Karkhana is an independent project and only works alongside them.

@@ -24,7 +24,7 @@ Stack A (local only). Exact versions are pinned in `package.json`.
 | Seed | `bun run seed` loads Sample Data below |
 | Tests / Browser checks | Vitest, Playwright |
 | Formatting / Linting | Prettier, ESLint + typescript-eslint |
-| Git | Private GitHub repo `{{owner/repo}}`; AI co-author trailer: {{yes / never}} |
+| Git | {{Local git only, or private GitHub repo owner/repo}}; AI co-author trailer: {{yes / never}} |
 
 Remove rows the project does not need. Any addition needs a reason in Additional Notes.
 

@@ -17,7 +17,7 @@ Thanks for helping. Karkhana is mostly Markdown, so most contributions are about
 
 ## How
 1. Fork, create a branch, make the change.
-2. Run `claude plugin validate .` if you changed anything under `.claude-plugin/`, `skills/` or `agents/`.
+2. Run `claude plugin validate .` if you changed anything under `.claude-plugin/`, `skills/`, `agents/` or `hooks/`, and `bash tests/scripts-test.sh` if you changed `scripts/`, `hooks/` or `onboarding/`.
 3. Open a pull request using the template.
 
 Maintainers: the secret scan uses `gitleaks/gitleaks-action`, which needs a free `GITLEAKS_LICENSE` secret if the repository belongs to an organisation.

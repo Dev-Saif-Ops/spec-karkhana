@@ -18,7 +18,7 @@ jobs:
 
       - name: JSON files are valid
         run: |
-          for f in .claude-plugin/plugin.json .claude-plugin/marketplace.json .mcp.json; do
+          for f in .claude-plugin/plugin.json .claude-plugin/marketplace.json .mcp.json hooks/hooks.json; do
             python3 -m json.tool "$f" > /dev/null || { echo "Invalid JSON: $f"; exit 1; }
           done
 
@@ -29,7 +29,10 @@ jobs:
           fi
 
       - name: Shell scripts pass shellcheck
-        run: shellcheck templates/*.sh
+        run: shellcheck templates/*.sh scripts/*.sh hooks/*.sh tests/*.sh
+
+      - name: Setup scripts and hook tests
+        run: bash tests/scripts-test.sh
 
       - name: No secrets
         uses: gitleaks/gitleaks-action@v2

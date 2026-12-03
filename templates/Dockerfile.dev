@@ -1,0 +1,6 @@
+# Dev image for the app container: Bun installs packages and runs scripts; Next.js itself runs on Node.
+# On Bun's Node shim alone, the dev server cannot load server packages such as ExcelJS and the S3 client.
+# At build time, pin both tags to exact versions (for example node:24.21.0-bookworm-slim and oven/bun:1.4.5).
+FROM node:{{node-tag}} AS node
+FROM oven/bun:{{bun-tag}}
+COPY --from=node /usr/local/bin/node /usr/local/bin/node

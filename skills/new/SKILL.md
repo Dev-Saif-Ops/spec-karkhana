@@ -16,6 +16,8 @@ $ARGUMENTS/
   CLAUDE.md            <- copy of ${CLAUDE_PLUGIN_ROOT}/templates/spec.md
   karkhana/            <- shared tooling, copied into each version later
     docker-compose.yml   (from ${CLAUDE_PLUGIN_ROOT}/templates/docker-compose.yml)
+    Dockerfile.dev       (from ${CLAUDE_PLUGIN_ROOT}/templates/Dockerfile.dev)
+    prettierignore       (from ${CLAUDE_PLUGIN_ROOT}/templates/prettierignore)
     env.example          (from ${CLAUDE_PLUGIN_ROOT}/templates/env.example)
     playwright.demo.config.ts  (from ${CLAUDE_PLUGIN_ROOT}/templates/playwright.demo.config.ts)
     record-demo.sh       (from ${CLAUDE_PLUGIN_ROOT}/templates/record-demo.sh)

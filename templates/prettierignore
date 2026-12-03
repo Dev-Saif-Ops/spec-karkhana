@@ -1,0 +1,10 @@
+# CLAUDE.md is the approved spec. It must stay identical to the project root copy.
+CLAUDE.md
+.next
+.data
+node_modules
+drizzle
+test-results
+playwright-report
+bun.lock
+docs/demo
