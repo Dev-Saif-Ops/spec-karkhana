@@ -117,7 +117,7 @@ New to writing a spec? Read [examples/community-library/spec.md](examples/commun
 
 | Path | Content |
 |---|---|
-| `house-rules.md` | The working, coding and design rules every project's `CLAUDE.md` starts with |
+| `house-rules.md` | The working, coding, backend, design and mobile rules every project's `CLAUDE.md` includes (by Choudhary Abdullah, with Karkhana additions) |
 | `templates/` | Spec template, intake questions, done checklist, Docker Compose, env, demo recording |
 | `skills/` | The `/karkhana:*` commands |
 | `onboarding/` | The setup tour and the memory section text |
@@ -144,7 +144,7 @@ Ideas, fixes and new example specs are welcome. See [CONTRIBUTING.md](CONTRIBUTI
 
 ## Credits
 
-Karkhana grew out of ideas shared openly by developers in the community about spec-first, multi-version AI workflows, extended with our own critic gate, proof-based done checklist, local-only stack and plugin.
+The spec-first, multi-version workflow and the house rules are by **Choudhary Abdullah** ([@choudharyabdullah](https://github.com/choudharyabdullah)), used and adapted with his permission. Karkhana adds the plugin, the independent critic gate, the proof-based done checklist, the local-only Docker stack and the guided setup. Lines Karkhana added to the house rules are marked `(Karkhana)`.
 
 ## License
 

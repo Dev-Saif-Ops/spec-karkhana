@@ -11,7 +11,7 @@ Stack A (local only). Exact versions are pinned in `package.json`.
 | Runtime / Package manager | Node.js, Bun |
 | Language / Modules | TypeScript, ESM |
 | Framework / Compiler | Next.js, React, React Compiler |
-| Rendering | Client-Side Rendering |
+| Rendering | Server Components by default; client components only where interaction needs them |
 | Styling / Components / Icons | Tailwind CSS, ShadCN + Radix, Lucide React |
 | State / Forms / Validation | TanStack Query, React Hook Form + Hookform Resolvers, Zod |
 | Tables / Excel / PDF | TanStack Table, ExcelJS, React PDF + React PDF Renderer |
@@ -28,9 +28,13 @@ Stack A (local only). Exact versions are pinned in `package.json`.
 
 Remove rows the project does not need. Any addition needs a reason in Additional Notes.
 
-## Working Methodology
+## Lessons
 
-{{Filled in by /karkhana:spec from house-rules.md, unchanged.}}
+One line per mistake worth not repeating. Added here at the project root, with the owner's OK, from `Lesson:` lines in each version's `docs/LOGS.md` (see Agent Workflow below).
+
+- None yet.
+
+{{House rules: /karkhana:spec replaces this line with house-rules.md, unchanged.}}
 
 ## User Roles
 

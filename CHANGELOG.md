@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0 - 2026-12-07
+New house rules by Choudhary Abdullah (https://github.com/choudharyabdullah), used and adapted with his permission.
+
+- `house-rules.md` is now based on his rules: working methodology, agent workflow, git, coding, backend, data and operations, frontend and design, and mobile (Android). Karkhana's own lines (critic gate, start from zero, docs with code, known traps, lessons inside a version folder go to `docs/LOGS.md`, bcrypt.js and jose when there is no auth provider) are marked `(Karkhana)`.
+- Adapted for Karkhana: plain characters only, Supabase and Sentry rules apply only when a project uses them, deployment rules apply once a project leaves the local machine, money in the smallest currency unit, British English unless the spec says otherwise.
+- Spec template: a `## Lessons` section above the house rules, and Server Components by default.
+- Build: `package.json` sets `private`, `engines` and `packageManager`; lessons go to `docs/LOGS.md` and, with the owner's OK, to the root spec.
+- Done checklist: security, access and accessibility checks. Critic: breaking a security, auth, privacy or database rule that can leak or lose data is BLOCKING.
+
 ## 0.2.0 - 2026-12-03
 Beginner install and onboarding, plus fixes from the first full end-to-end demo.
 

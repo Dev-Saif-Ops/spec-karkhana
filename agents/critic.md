@@ -13,6 +13,7 @@ Check for yourself:
 2. Pick at least five routes and three bracket rules from the spec, at random across roles, and verify each in code and, where possible, by running it.
 3. Check the checklist proof is real: commands exist, files exist, the demo video exists and is not empty.
 4. Look for silent failures, data leaking between roles or scopes, secrets in git, and docs that say something the code does not do.
+5. Check the house rules in `CLAUDE.md`. Breaking a Security, Auth & Access, Privacy or Database rule is BLOCKING when it can leak or lose data. Other house rule gaps are NON-BLOCKING notes.
 
 Do not edit any file. Do not fix anything.
 

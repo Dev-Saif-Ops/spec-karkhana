@@ -39,8 +39,10 @@ Only after `REVIEW.md` is written, start building. This version must be the best
 - UI: clean, calm and easy for a first-time user. Icons and visual cues first, short text second.
 - If the project spec names a reference project for look and structure, follow it.
 - Everything runs locally: `docker compose up -d` and `bun run seed`. No cloud services.
+- `package.json` sets `private`, `engines` and `packageManager` (house rules: Dependencies).
 - Define these `package.json` scripts: `dev`, `db:migrate`, `seed`, `typecheck`, `lint`, `test`, `e2e`. `dev` runs Next.js on Node: `node node_modules/next/dist/bin/next dev --hostname 0.0.0.0 --port 3000` (on Bun's Node shim, server packages such as ExcelJS and the S3 client fail to load). Commit `bun.lock` (the app container installs with `--frozen-lockfile`). Run `bun install` on the host too, because seed, tests and e2e run on the host, then `bunx playwright install chromium` once.
-- Follow the house rules' Known traps (React Compiler with forms, ShadCN setup, version peers).
+- Follow every house rule in `CLAUDE.md`, including Known Traps. Rules that name a tool the spec does not use (for example Supabase or Sentry) apply only if the spec adds it.
+- After a mistake worth not repeating, add a line starting `Lesson:` to `docs/LOGS.md`. Keep this version's `CLAUDE.md` identical to the approved spec.
 - After you add a new route folder, run `docker compose restart app`: the dev server in the container does not always see new folders on macOS. Edits to existing files reload by themselves.
 - If `bun install` in the container seems stuck (no progress for minutes), run `docker compose restart app`.
 - Write `e2e/demo.spec.ts`: one Playwright test that walks the full story across every role on the seeded data, at a pace a person can follow.
@@ -51,3 +53,4 @@ Move into `./$ARGUMENTS/` first; the next two commands run inside the version fo
 1. Follow `${CLAUDE_PLUGIN_ROOT}/skills/record/SKILL.md` (the `/karkhana:record` steps) to save the demo video to `docs/demo/`.
 2. Follow `${CLAUDE_PLUGIN_ROOT}/skills/done/SKILL.md` (the `/karkhana:done` steps) and fix everything until the critic says PASS.
 3. Report to the owner: what was built, the checklist result, the critic verdict, and where the video is.
+4. If `docs/LOGS.md` has `Lesson:` lines, show them and ask the owner whether to add them to `## Lessons` in the root `CLAUDE.md`, so the next version starts with them. Add only the ones the owner approves.

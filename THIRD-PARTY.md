@@ -15,6 +15,10 @@ Karkhana does not bundle or redistribute any of these. Its templates and config 
 | Lucide | Icons | ISC |
 | Drizzle ORM | Database access | Apache 2.0 |
 
+## Text used with permission
+
+- `house-rules.md` is based on the house rules by Choudhary Abdullah (https://github.com/choudharyabdullah), included in this project under its MIT License with his permission. Lines marked `(Karkhana)` were added by this project.
+
 ## Notes
 
 - **MinIO:** running the unmodified MinIO server as a separate container, as the template does, is how most people use it. If you modify MinIO itself or offer it as a service to others, read the AGPL v3 terms. The `minio/minio` and `minio/mc` images are no longer published on Docker Hub, so the template uses `pgsty/minio` and `pgsty/mc`, community builds of the same open-source code. Check the image source when you pin a version, or swap in another S3-compatible store.

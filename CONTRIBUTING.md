@@ -8,7 +8,7 @@ Thanks for helping. Karkhana is mostly Markdown, so most contributions are about
 - A template fix you hit while using Karkhana on a real project
 
 ## Rules for every change
-- **Your own words.** Do not paste text from books, paid courses, other people's private documents or projects you do not own. Ideas are welcome; copied text is not.
+- **Your own words.** Do not paste text from books, paid courses, other people's private documents or projects you do not own. Ideas are welcome; copied text is not. (The house rules are the one exception: they are Choudhary Abdullah's text (https://github.com/choudharyabdullah), used with his permission. Propose changes to them in an issue first.)
 - **No real personal data.** No real names, phone numbers, emails, passwords or customer data, even in examples. Use `example.test` emails and made-up values.
 - **No secrets.** CI scans every pull request.
 - **Plain characters.** Keyboard characters only; no long dashes or smart quotes.

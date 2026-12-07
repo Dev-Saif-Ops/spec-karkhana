@@ -6,9 +6,13 @@ A small neighbourhood library lends books to members, tracks who has what, and r
 
 Stack A (local only), as in Karkhana's `templates/spec.md`. Not needed: video, PDF.
 
-## Working Methodology
+## Lessons
 
-The full text of `house-rules.md`, unchanged (added by `/karkhana:spec`).
+- None yet.
+
+## House Rules
+
+In a real project, `/karkhana:spec` puts the full text of `house-rules.md` here, unchanged, from `## Working Methodology` to `## Mobile (Android)`. Left out of this example to keep it short.
 
 ## User Roles
 
