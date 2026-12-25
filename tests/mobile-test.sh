@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# shellcheck disable=SC2016,SC2034,SC2317
+# shellcheck disable=SC2016,SC2034,SC2317,SC2329
 # (checks are strings run with eval, so variables and functions look unused to shellcheck)
 # Offline tests for Karkhana mobile testing: the guard hook, the summary and the app check.
 # Needs no simulator. Run: bash tests/mobile-test.sh
