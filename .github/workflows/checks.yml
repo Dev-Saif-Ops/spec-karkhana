@@ -29,10 +29,12 @@ jobs:
           fi
 
       - name: Shell scripts pass shellcheck
-        run: shellcheck templates/*.sh scripts/*.sh hooks/*.sh tests/*.sh
+        run: shellcheck templates/*.sh scripts/*.sh scripts/mobile/*.sh hooks/*.sh tests/*.sh
 
       - name: Setup scripts and hook tests
         run: bash tests/scripts-test.sh
+      - name: Mobile test guard and summary
+        run: bash tests/mobile-test.sh
 
       # The gitleaks CLI scans the whole history. It works on a first push too, and needs no licence key.
       - name: No secrets

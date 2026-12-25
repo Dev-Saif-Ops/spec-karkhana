@@ -33,7 +33,7 @@ Run `status`. If Karkhana is already set up with the same version, say so in one
 Show tour screens 1 to 4 in a single message, as written. Keep the diagram inside its code block. Do not add new promises.
 
 ### Step 3. The computer check
-Run the doctor script. Show tour screen 5 with its table replaced by the real result: a table of tool, status (OK, missing, optional) and what to do. Do not install anything in this step.
+Run the doctor script. Show tour screen 5 with its table replaced by the real result: a table of tool, status (OK, missing, optional) and what to do. Make clear that missing tools are fine for now: setup and the spec need none of them; they are needed from the first build (v1). Do not install anything in this step, and do not offer to.
 
 ### Step 4. What will be saved
 Show tour screen 6. Then run `show` and put its full output in a code block under a heading that says this exact text will be added to the memory file (translated if you are not writing in English).
@@ -48,9 +48,9 @@ Use the AskUserQuestion tool:
 Keep the labels `Allow` and `Cancel`; you may translate the question and descriptions. The question must make sense on its own, because the card can hide earlier messages. Only the user's own answer counts as consent. If the AskUserQuestion tool is not available, ask the same question in plain text and wait for the user to answer.
 
 ### Step 6a. Cancel
-Run nothing. Say in one line that nothing was saved and how to come back. If the computer check found missing tools, you may still list them with their install links, without installing anything.
+Run nothing. Say in one line that nothing was saved and how to come back.
 
 ### Step 6b. Allow
 1. Run `install` and show its output. It names the backup file, or says none was needed because the memory file is new.
-2. If the doctor found missing tools, offer to help install them one at a time. For each, show the exact command, say what it does, and run it only after the user agrees. Docker Desktop or OrbStack are apps the user installs themselves; give the link and wait. Re-run the doctor at the end.
+2. Do not install or offer to install tools here. If the doctor found missing tools, say in one line that they are only needed from the first build (v1), and that the build step checks again and helps install them then, with the user's OK.
 3. Close with a short "You are ready" message: they can type `/karkhana:start`, or simply tell you what they want to build. Then ask (AskUserQuestion) "Start your first project now?" with options `Start now` (then follow `/karkhana:start`) and `Later`. If the user already said in this session what they want to build, pass that on to `/karkhana:start` so they are not asked again.

@@ -65,7 +65,7 @@ Based on the house rules by Choudhary Abdullah (https://github.com/choudharyabdu
 - Try to break your work before calling it done.
 - If you suspect a problem, test it; never just warn about it.
 - If you can't run something, say so; never imply it passed.
-- Recheck your findings for false positives before acting on them.
+- Recheck your findings for false positives before reporting or acting on them.
 - Confirm the change is complete, adds no new edge case, and works on a fresh deploy.
 - Reread the request before finishing; every requirement must be met.
 - Review your diff; every changed line must trace to the request.
@@ -95,6 +95,7 @@ Based on the house rules by Choudhary Abdullah (https://github.com/choudharyabdu
 - Use tables for lists, comparisons, defects, and options.
 - Report issues by real impact, each with an example and steps to reproduce.
 - When offering options, recommend one and say why.
+- After a visible change to an existing screen, show before and after screenshots.
 - Show a screenshot when I ask how something looks.
 
 ## Agent Workflow
@@ -165,8 +166,7 @@ Based on the house rules by Choudhary Abdullah (https://github.com/choudharyabdu
 
 ### Comments & Docs
 
-- Write self-explanatory code; comment only where genuinely necessary.
-- Never restate what the code already says.
+- Write self-explanatory code; comment only on a quirk or a reason the code can't show.
 - Break a long comment across lines.
 - Keep `CLAUDE.md`, `README.md`, and `.env.example` in sync with the code.
 - Keep docs minimal and plain: if one line explains it, don't write three.
@@ -176,7 +176,7 @@ Based on the house rules by Choudhary Abdullah (https://github.com/choudharyabdu
 
 - Use British English in copy, comments, and docs unless the spec names another; identifiers keep their spelling.
 - Keep copy consistent, grammatical, and typo-free across UI and markdown.
-- Titles, buttons, and labels take Title Case and no full stop.
+- Titles, buttons, labels, placeholders, tabs, and toast titles take Title Case and no full stop; one that is a full sentence follows the next rule.
 - Sentences take sentence case and end with a full stop.
 - Inside a sentence, role and record names are lowercase.
 - Every item of one list ends with a full stop, or none does.
@@ -414,3 +414,14 @@ Based on the house rules by Choudhary Abdullah (https://github.com/choudharyabdu
 - Make touch targets at least 48 dp.
 - Check the minimum supported app version on launch; prompt outdated apps to update.
 - Keep the release signing key out of the repo and backed up.
+
+## Mobile (iOS)
+
+- These apply only when the spec includes an iOS app. (Karkhana)
+- The iOS app, Xcode and the simulators run on the Mac, not in Docker: Apple's build tools run only on macOS. Everything else stays in Docker. (Karkhana)
+- Point every build at the local or a test backend; a build that contains a production host is never tested or demoed. (Karkhana)
+- Support Dynamic Type up to the largest accessibility size: text wraps and scrolls, never cut or broken mid-word. (Karkhana)
+- Support dark mode, and right-to-left when the spec has an RTL language. (Karkhana)
+- Make touch targets at least 44 pt; give every icon-only control an accessibility label. (Karkhana)
+- Store tokens in the Keychain (expo-secure-store), never in AsyncStorage. (Karkhana)
+- Ask for a permission only when its feature is used, explain why first, and keep the app usable when it is denied. (Karkhana)

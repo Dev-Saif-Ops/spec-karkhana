@@ -12,7 +12,7 @@ Stack A (local only), as in Karkhana's `templates/spec.md`. Not needed: video, P
 
 ## House Rules
 
-In a real project, `/karkhana:spec` puts the full text of `house-rules.md` here, unchanged, from `## Working Methodology` to `## Mobile (Android)`. Left out of this example to keep it short.
+In a real project, `/karkhana:spec` puts the full text of `house-rules.md` here, unchanged, from `## Working Methodology` to `## Mobile (iOS)`. Left out of this example to keep it short.
 
 ## User Roles
 

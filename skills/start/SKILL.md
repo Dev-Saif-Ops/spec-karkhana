@@ -47,6 +47,8 @@ Read the step's instructions and follow them exactly, treating `$ARGUMENTS` in t
 The build instructions themselves run record and done (`skills/record/SKILL.md`, `skills/done/SKILL.md`).
 
 Before a build, say plainly:
+- The build needs Docker, Bun, Node.js and git on this computer (the spec did not). The build step checks them first and helps install anything missing, only with the user's OK.
+- If the spec has a `## Mobile App` section: it also needs a Mac with Xcode, an iOS Simulator and AXe, and about 15 GB of free disk. Show the table of `bash "${CLAUDE_PLUGIN_ROOT}/scripts/mobile/doctor.sh"`.
 - A build is long (often hours) and uses a lot of usage. It is fine to stop and continue later.
 - A fresh session gives the best result. To continue later: open Claude Code in the project folder and type `/karkhana:start`; it picks up where it stopped.
 - For `v2` and `v3`, a different model than the one that built `v1` gives more different ideas. In the desktop app, pick the model in the model menu; in the terminal, type `/model`.

@@ -21,6 +21,7 @@ $ARGUMENTS/
     env.example          (from ${CLAUDE_PLUGIN_ROOT}/templates/env.example)
     playwright.demo.config.ts  (from ${CLAUDE_PLUGIN_ROOT}/templates/playwright.demo.config.ts)
     record-demo.sh       (from ${CLAUDE_PLUGIN_ROOT}/templates/record-demo.sh)
+    record-mobile-demo.sh  (from ${CLAUDE_PLUGIN_ROOT}/templates/record-mobile-demo.sh; used only with a mobile app)
     done-checklist.md    (from ${CLAUDE_PLUGIN_ROOT}/templates/done-checklist.md)
     gitignore            (from ${CLAUDE_PLUGIN_ROOT}/templates/gitignore)
   docs/

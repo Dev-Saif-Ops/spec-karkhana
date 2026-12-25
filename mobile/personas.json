@@ -1,0 +1,232 @@
+{
+  "about": "Karkhana mobile test personas. Each one is a different person on a different iPhone or iPad with its own language, theme and text size. Sets: quick (3), standard (6), full (12), devices (one tester per device, newest phones, small screens, tablets and the foldable iPhone Duo), all (every persona). A persona with \"posture\" is an iPhone Duo opened, closed or half open at the start. Add your own with the same fields.",
+  "sets": {
+    "quick": [
+      "layla",
+      "sam",
+      "emma"
+    ],
+    "standard": [
+      "layla",
+      "sam",
+      "emma",
+      "bilal",
+      "priya",
+      "omar"
+    ],
+    "full": [
+      "layla",
+      "sam",
+      "emma",
+      "bilal",
+      "priya",
+      "omar",
+      "noura",
+      "james",
+      "fatima",
+      "arjun",
+      "lena",
+      "yusuf"
+    ],
+    "devices": [
+      "layla",
+      "sam",
+      "bilal",
+      "yusuf",
+      "noura",
+      "tom",
+      "emma",
+      "james",
+      "lena",
+      "hana",
+      "karim",
+      "mei"
+    ],
+    "all": [
+      "layla",
+      "sam",
+      "emma",
+      "bilal",
+      "priya",
+      "omar",
+      "noura",
+      "james",
+      "fatima",
+      "arjun",
+      "lena",
+      "yusuf",
+      "tom",
+      "hana",
+      "karim",
+      "mei"
+    ]
+  },
+  "personas": [
+    {
+      "id": "layla",
+      "name": "Layla",
+      "lang": "ar-SA",
+      "device": "iPhone 17",
+      "theme": "light",
+      "text_size": "large",
+      "contrast": false,
+      "profile": "34, runs a small trading business in Riyadh, reads Arabic only, average patience."
+    },
+    {
+      "id": "sam",
+      "name": "Sam",
+      "lang": "en-US",
+      "device": "iPhone 17e",
+      "theme": "dark",
+      "text_size": "accessibility-extra-extra-extra-large",
+      "contrast": true,
+      "profile": "61, retired, low vision, uses the largest text size and increased contrast, low patience with cut or tiny text."
+    },
+    {
+      "id": "emma",
+      "name": "Emma",
+      "lang": "en-GB",
+      "device": "iPad Air 11-inch (M4)",
+      "iphone_fallback": "iPhone 18 Pro Max",
+      "theme": "dark",
+      "text_size": "large",
+      "contrast": false,
+      "profile": "29, operations coordinator, tech-savvy and impatient, uses a big screen in dark mode."
+    },
+    {
+      "id": "bilal",
+      "name": "Bilal",
+      "lang": "ur-PK",
+      "device": "iPhone Air",
+      "theme": "light",
+      "text_size": "large",
+      "contrast": false,
+      "profile": "41, reads Urdu best, a little Arabic, no English, careful but not technical."
+    },
+    {
+      "id": "priya",
+      "name": "Priya",
+      "lang": "hi-IN",
+      "device": "iPhone 17",
+      "theme": "light",
+      "text_size": "extra-large",
+      "contrast": false,
+      "profile": "26, student, reads Hindi and some English, uses a slightly bigger text size."
+    },
+    {
+      "id": "omar",
+      "name": "Omar",
+      "lang": "ar-SA",
+      "device": "iPhone 17e",
+      "theme": "dark",
+      "text_size": "accessibility-large",
+      "contrast": false,
+      "profile": "55, shop owner, Arabic, dark mode, large accessibility text, little patience for long forms."
+    },
+    {
+      "id": "noura",
+      "name": "Noura",
+      "lang": "ar-AE",
+      "device": "iPhone 18 Pro Max",
+      "theme": "light",
+      "text_size": "small",
+      "contrast": false,
+      "profile": "31, manager, Arabic, small text, wants to finish tasks quickly."
+    },
+    {
+      "id": "james",
+      "name": "James",
+      "lang": "en-US",
+      "device": "iPad mini (A20 Pro)",
+      "iphone_fallback": "iPhone 17",
+      "theme": "light",
+      "text_size": "large",
+      "contrast": false,
+      "profile": "45, uses a small tablet, English, average patience."
+    },
+    {
+      "id": "fatima",
+      "name": "Fatima",
+      "lang": "ur-PK",
+      "device": "iPhone 17e",
+      "theme": "dark",
+      "text_size": "accessibility-extra-large",
+      "contrast": true,
+      "profile": "50, Urdu, weak eyesight, dark mode and big text."
+    },
+    {
+      "id": "arjun",
+      "name": "Arjun",
+      "lang": "en-IN",
+      "device": "iPhone Air",
+      "theme": "dark",
+      "text_size": "medium",
+      "contrast": false,
+      "profile": "23, developer, English, explores every menu and edge case."
+    },
+    {
+      "id": "lena",
+      "name": "Lena",
+      "lang": "de-DE",
+      "device": "iPad Pro 13-inch (M5)",
+      "iphone_fallback": "iPhone 18 Pro",
+      "theme": "light",
+      "text_size": "large",
+      "contrast": false,
+      "profile": "38, German, large tablet, notices long words that do not fit."
+    },
+    {
+      "id": "yusuf",
+      "name": "Yusuf",
+      "lang": "tr-TR",
+      "device": "iPhone 18 Pro",
+      "theme": "light",
+      "text_size": "large",
+      "contrast": true,
+      "profile": "47, Turkish, increased contrast, careful reader."
+    },
+    {
+      "id": "tom",
+      "name": "Tom",
+      "lang": "en-US",
+      "device": "iPhone SE (3rd generation)",
+      "theme": "light",
+      "text_size": "extra-large",
+      "contrast": false,
+      "profile": "67, keeps an old small iPhone with a home button, bigger text, notices anything cut off on a small screen."
+    },
+    {
+      "id": "hana",
+      "name": "Hana",
+      "lang": "en-US",
+      "device": "iPhone Duo",
+      "posture": "open",
+      "theme": "light",
+      "text_size": "large",
+      "contrast": false,
+      "profile": "33, product designer, uses her foldable iPhone Duo fully open like a small tablet; folds it closed and open again while using the app to check nothing is lost or misplaced."
+    },
+    {
+      "id": "karim",
+      "name": "Karim",
+      "lang": "ar-SA",
+      "device": "iPhone Duo",
+      "posture": "closed",
+      "theme": "dark",
+      "text_size": "large",
+      "contrast": false,
+      "profile": "40, sales manager, Arabic, uses the iPhone Duo closed on the small outer screen, opens it when a page needs more room."
+    },
+    {
+      "id": "mei",
+      "name": "Mei",
+      "lang": "zh-Hans-CN",
+      "device": "iPhone Duo",
+      "posture": "tabletop",
+      "theme": "light",
+      "text_size": "medium",
+      "contrast": false,
+      "profile": "28, Chinese, props the iPhone Duo half open on a desk (tabletop) to watch and type at the same time."
+    }
+  ]
+}

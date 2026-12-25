@@ -64,9 +64,11 @@ Good to know:
 
 <!-- screen -->
 
-# What your computer needs
+# What your computer needs, and when
 
-Karkhana builds and runs real apps on your computer. It needs these free tools:
+**To start (this setup and the spec):** nothing extra. Claude Code is enough. Writing the plan needs no other tools. (Until Node.js is installed, Claude Code may show Karkhana's three browser and docs helpers as failed. That is fine for setup and the spec.)
+
+**From the first build (v1) on:** Karkhana builds and runs real apps on your computer, so it then needs these free tools:
 
 | Tool | Why |
 |---|---|
@@ -76,7 +78,7 @@ Karkhana builds and runs real apps on your computer. It needs these free tools:
 | git | Saves the history of every version |
 | ffmpeg (optional) | Turns the demo video into a common `.mp4` file |
 
-The check below shows what you already have. If something is missing, Claude explains how to install it, and installs nothing without asking you first.
+The check below only shows what you already have. Nothing needs to be installed now. Before the first build, Claude checks again, explains how to install anything missing, and installs nothing without asking you first.
 
 <!-- screen -->
 

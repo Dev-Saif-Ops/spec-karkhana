@@ -28,6 +28,27 @@ Stack A (local only). Exact versions are pinned in `package.json`.
 
 Remove rows the project does not need. Any addition needs a reason in Additional Notes.
 
+## Mobile App
+
+Stack M (iOS, local only). Delete this whole section if the project has no mobile app.
+
+| Area | Choice |
+|---|---|
+| Platform | iOS (Android is not built or tested by Karkhana yet) |
+| Framework | Expo (React Native), TypeScript, Expo Router; exact versions pinned in `mobile/package.json` |
+| Runs on | iOS Simulator on the Mac, not in Docker (Apple's build tools run only on macOS) |
+| Backend | This version's API on `http://localhost:3000` (the simulator reaches the Mac's localhost) |
+| Bundle id | {{com.example.app}} |
+| Tests | Jest + React Native Testing Library; `/karkhana:mobile-test {{standard}}` on the Release simulator build |
+| Mobile demo | `mobile/e2e/demo.sh`, recorded by `record-mobile-demo.sh` |
+
+### Mobile screens
+One line per screen, like User Roles: `Role: Screen - Ability to ... [rule]`.
+- {{Role}}: {{Screen}} - Ability to {{...}} [{{rule}}].
+
+### Flows the mobile testers must cover
+- {{Flow, for example: log in as the demo driver and accept a load}}
+
 ## Lessons
 
 One line per mistake worth not repeating. Added here at the project root, with the owner's OK, from `Lesson:` lines in each version's `docs/LOGS.md` (see Agent Workflow below).

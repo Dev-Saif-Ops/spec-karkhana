@@ -1,5 +1,5 @@
 {
-  "description": "Reminds Claude to offer /karkhana:setup until the user has set Karkhana up, and a refresh after an update. Otherwise silent.",
+  "description": "Reminds Claude to offer /karkhana:setup until the user has set Karkhana up, and a refresh after an update. Guards Karkhana mobile testers: they may only run their own phone tool. Otherwise silent.",
   "hooks": {
     "SessionStart": [
       {
@@ -9,6 +9,18 @@
             "type": "command",
             "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/session-start.sh\"",
             "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/mobile-guard.sh\"",
+            "timeout": 10
           }
         ]
       }

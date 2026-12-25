@@ -78,6 +78,9 @@ use 'quote"dir'
 bash "$mem" install > /dev/null
 check "setup.json stays valid JSON with odd folder names" 'python3 -m json.tool "$CLAUDE_CONFIG_DIR/karkhana/setup.json" > /dev/null'
 
+spec="$root/skills/spec/SKILL.md"
+check "the final spec check comes before the approval" 'c="$(grep -n "^[0-9]*\. Final spec check" "$spec" | cut -d: -f1)"; a="$(grep -n "Approve the spec" "$spec" | cut -d: -f1)"; [ -n "$c" ] && [ -n "$a" ] && [ "$c" -lt "$a" ]'
+
 check "doctor ends with READY or MISSING" 'bash "$root/scripts/doctor.sh" | tail -n 1 | grep -Eq "^(READY|MISSING:)"'
 
 echo

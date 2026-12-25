@@ -43,6 +43,7 @@ check() {
 }
 
 echo "Karkhana computer check"
+echo "Needed from the first build (v1); setup and the spec do not need them."
 echo
 row "TOOL" "STATUS" "DETAILS"
 check docker

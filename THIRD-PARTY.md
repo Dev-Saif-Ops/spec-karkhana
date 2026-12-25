@@ -14,10 +14,38 @@ Karkhana does not bundle or redistribute any of these. Its templates and config 
 | Tailwind CSS, ShadCN, Radix, TanStack, Zod | App libraries in the default stack | MIT |
 | Lucide | Icons | ISC |
 | Drizzle ORM | Database access | Apache 2.0 |
+| Xcode, iOS Simulator | Mobile testing (installed by you) | Apple licence |
+| AXe (`cameroncooke/axe`) | Reads and taps the simulator screen (installed by you with Homebrew; Karkhana only runs the `axe` command) | GPL-3.0 |
 
 ## Text used with permission
 
 - `house-rules.md` is based on the house rules by Choudhary Abdullah (https://github.com/choudharyabdullah), included in this project under its MIT License with his permission. Lines marked `(Karkhana)` were added by this project.
+
+## Code adapted under its license
+
+- `scripts/mobile/phone.py` adapts the screen reading (accessibility tree walk and element list) of `scripts/ios/screen.py` from mobile-agent-testers by Pierre Raffalli (https://github.com/pierridotite/mobile-agent-testers), MIT License, Copyright (c) 2026 Pierre Raffalli. The persona idea and parts of the tester brief follow the same project. Its full license text:
+
+  > MIT License
+  >
+  > Copyright (c) 2026 Pierre Raffalli
+  >
+  > Permission is hereby granted, free of charge, to any person obtaining a copy
+  > of this software and associated documentation files (the "Software"), to deal
+  > in the Software without restriction, including without limitation the rights
+  > to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  > copies of the Software, and to permit persons to whom the Software is
+  > furnished to do so, subject to the following conditions:
+  >
+  > The above copyright notice and this permission notice shall be included in all
+  > copies or substantial portions of the Software.
+  >
+  > THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  > IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  > FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  > AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  > LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  > OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  > SOFTWARE.
 
 ## Notes
 

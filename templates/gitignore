@@ -5,3 +5,8 @@ node_modules/
 test-results/
 playwright-report/
 .DS_Store
+# mobile app (Karkhana Stack M)
+mobile/ios/
+mobile/build/
+mobile/.expo/
+docs/mobile-tests/

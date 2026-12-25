@@ -34,6 +34,12 @@ A version is done only when every box is ticked with proof (command output, file
 - [ ] No console errors on any route
 - [ ] Keyboard reaches every action; focus ring visible; icon-only buttons have `aria-label`; one `h1` per page
 
+## Mobile app (only if the spec has a Mobile App section; otherwise delete this section)
+- [ ] In `mobile/`: `bun run typecheck`, `bun run lint` and `bun run test` pass; no `^` or `~` in `mobile/package.json`
+- [ ] The Release simulator build installs and opens, and its bundle contains no production host (`sim.sh check-app`)
+- [ ] Mobile test run: `docs/mobile-tests/<run>/SUMMARY.md` with the spec's set; every blocker and major fixed and re-tested, or accepted by the owner in `docs/LOGS.md`
+- [ ] `docs/demo/` holds the mobile demo video of the main mobile flow
+
 ## Delivery
 - [ ] `docs/demo/` holds the end-to-end recording on demo data
 - [ ] `README.md`, `docs/LOGS.md`, `docs/DESIGN.md` match the code

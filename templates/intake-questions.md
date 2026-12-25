@@ -6,6 +6,7 @@ Ask in rounds, each question with options and a marked recommendation. Write eve
 - Who uses it, how many, on which devices? Literacy and language of users?
 - One sentence mission. What does success look like in numbers?
 - Which UI language(s)? RTL needed?
+- Is there a mobile app? (Options: no mobile app (web works on phones), iOS app with Expo, iOS and Android later. Karkhana builds and tests iOS today; Android is planned.) If yes: which roles use it, which screens, which flows must be tested on phones?
 
 ## 2. Roles
 - List every role. Who creates each role's accounts (self signup, admin, bulk Excel)?
@@ -50,3 +51,4 @@ Ask in rounds, each question with options and a marked recommendation. Write eve
 - Lite mode (v1 + v2) or full (v1 + v2 + v3)?
 - Git repo name, AI co-author trailer yes or never?
 - Demo data: which story should the recording tell, start to end?
+- With a mobile app: how many phones should test it (quick 3, standard 6 (Recommended), full 12, devices: every device type)?

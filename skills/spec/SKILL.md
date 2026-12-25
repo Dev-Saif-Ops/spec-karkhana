@@ -20,8 +20,12 @@ How to run it:
    - Sample Data: exact Excel column headers and a few made-up rows. Never real people, phone numbers or passwords.
    - Storage Buckets: access, mime types, max size.
    - Additional Notes: only `question -> answer` lines.
-4. Replace the `{{House rules: ...}}` placeholder line with the text of `${CLAUDE_PLUGIN_ROOT}/house-rules.md` below its first line (an HTML comment), unchanged. It starts at `## Working Methodology`, keeps its credit line, and ends with `## Mobile (Android)`. Leave the `## Lessons` section above it as it is.
-5. Remove stack rows the project does not need. Any added tool gets a reason in Additional Notes.
+4. Replace the `{{House rules: ...}}` placeholder line with the text of `${CLAUDE_PLUGIN_ROOT}/house-rules.md` below its first line (an HTML comment), unchanged. It starts at `## Working Methodology`, keeps its credit line, and ends with `## Mobile (iOS)`. Leave the `## Lessons` section above it as it is.
+5. Remove stack rows the project does not need. Any added tool gets a reason in Additional Notes. Delete the whole `## Mobile App` section if the owner wants no mobile app; otherwise fill its bundle id, screens and flows.
 6. Finish only when no `{{` placeholder and no open question remains. Search the file for `{{` to prove it.
-7. Show the owner a summary table (roles, route count, entities, buckets, notes count) and ask for approval with AskUserQuestion (`Approve the spec` or `Change something`). Do not build anything.
-8. Only after the owner approves, append `Spec approved: <YYYY-MM-DD>` to `docs/LOGS.md`. The builds check for this line. The next step is `/karkhana:build v1`.
+7. Final spec check, before you ask for approval. Skip it when `docs/LOGS.md` already has a `Spec check:` line and the spec has not changed since. Start a fresh subagent that has not seen this conversation. Give it only the path of `CLAUDE.md` and this brief: "You will build this project from this file alone. Read all of it, change nothing. List every point where you would have to guess: missing edge cases, who may do what, what happens when something fails or is empty, rules that contradict each other. Skip what the file already answers. Most important first, at most 20, each with the line it is about and what you would guess." If you cannot start a subagent, reread the whole file from the top yourself with the same brief.
+   - Drop any point the file does answer. Ask the owner the rest as in step 2, with the guess as one of the options, and write each answer into the role line, section or Additional Notes it belongs to.
+   - If any answer changed the spec, run the check once more. Two checks at most; then settle what is left with the owner yourself.
+   - Repeat step 6, then append `Spec check: <YYYY-MM-DD>, <n> questions asked, all answered` to `docs/LOGS.md`.
+8. Show the owner a summary table (roles, route count, entities, buckets, notes count, questions from the spec check) and ask for approval with AskUserQuestion (`Approve the spec` or `Change something`). On `Change something`: make the change, repeat step 6, then ask for approval again; repeat the spec check only after a large change. Do not build anything.
+9. Only after the owner approves, append `Spec approved: <YYYY-MM-DD>` to `docs/LOGS.md`. The builds check for this line. The next step is `/karkhana:build v1`.
