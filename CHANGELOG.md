@@ -1,7 +1,7 @@
 # Changelog
 
-## Unreleased (planned 0.4.0)
-Mobile testing for iOS (beta), inspired by mobile-agent-testers by Pierre Raffalli. Released after the guard is proven in a real install and the Karkhana project flow (P2) is done.
+## 0.4.0 - 2026-12-25
+Mobile testing for iOS (beta), inspired by mobile-agent-testers by Pierre Raffalli. Beta: the guard was tested in a real plugin install and AI testers ran on simulators, but not yet both in one run. Not tested: iPhone Duo and iPads.
 
 - `/karkhana:mobile-test`: builds an existing iOS app for the simulator (React Native, Expo, Flutter, native) or takes a `.app`, refuses to run when it finds a host the owner marks as production in the app (hosts stored as text; the skill also checks the API address in the source or with the owner), and runs AI testers in parallel (as many as the Mac's memory allows), each on its own simulator as a different person (language and right-to-left, dark mode, text size, contrast).
 - `agents/mobile-tester.md` (Sonnet) and `mobile/brief.md`: testers return their report as text; the session saves it and builds `SUMMARY.md`, then checks every blocker and major on its screenshots.

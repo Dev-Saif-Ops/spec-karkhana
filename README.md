@@ -112,7 +112,7 @@ Step by step:
 
 Tip: run each build in a fresh session. Use a different model for `v2` than for `v1` so the versions really differ.
 
-### Mobile testing (iOS, beta, not released yet)
+### Mobile testing (iOS, beta)
 
 Already have an iOS app (React Native, Expo, Flutter or native)? In its folder type **`/karkhana:mobile-test`** (or give it a simulator `.app`). Karkhana builds it for the simulator, refuses to run if it finds a host you mark as production in the app, sets up phones in parallel (`quick` 3, `standard` 6, `full` 12, or `devices`: the newest iPhones, a small iPhone SE, iPads and the foldable iPhone Duo open, closed and half open) as different people (Arabic right-to-left, largest text with dark mode and contrast, a big screen in English, Urdu, Hindi and more), and lets one AI tester use each phone like a new user. You get `SUMMARY.md` with every issue and its screenshots; Claude opens the screenshots of every blocker and major before calling it confirmed.
 
